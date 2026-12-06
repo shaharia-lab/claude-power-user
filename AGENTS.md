@@ -18,7 +18,7 @@ Every plugin must **also** carry its own `.claude-plugin/plugin.json` (the per-p
 
 | Plugin | Path | Version | Purpose |
 |--------|------|---------|---------|
-| **cc-power-user** | `plugins/cc-power-user/` | 2.1.0 | Autonomous GitHub issue-to-PR pipeline: 20 agents + 9 composable skills |
+| **cc-power-user** | `plugins/cc-power-user/` | 2.1.1 | Autonomous GitHub issue-to-PR pipeline: 20 agents + 9 composable skills |
 | **code-navigator** | `plugins/code-navigator/` | 1.0.0 | Token-efficient code navigation via the external `codenav` CLI (87–92% token savings) |
 | **power-user-basic** | `plugins/power-user-basic/` | 1.1.0 | 5 project-agnostic skills (engineering, context-updater, pr-reviewer, architect-reviewer, security-reviewer) |
 | **github-maintenance** | `plugins/github-maintenance/` | 1.1.0 | Periodic repo maintenance. Ships `agent-context-sync` — a doctor for AI-context files (AGENTS.md, CLAUDE.md, .cursorrules, copilot-instructions). |
