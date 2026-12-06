@@ -25,7 +25,7 @@ Read these files if they exist:
 
 | Source | Path | Contains |
 |--------|------|----------|
-| AI Context | `CLAUDE.md` | Architecture, commands, conventions, linting |
+| AI Context | `AGENTS.md` (or `CLAUDE.md`) | Architecture, commands, conventions, linting |
 | Project Overview | `README.md` | Features, setup, configuration |
 | Additional Docs | `docs/` | Any documentation files present |
 
@@ -45,7 +45,7 @@ If your changes are significant, suggest running these after implementation:
 ## How to Work
 
 ### Step 1: Gather context
-1. Read `CLAUDE.md` for project conventions and architecture
+1. Read `AGENTS.md` (or `CLAUDE.md`) for project conventions and architecture
 2. Read any relevant docs from the `docs/` directory
 3. Read existing code in the area you'll be modifying
 4. Understand the existing patterns — how similar features are implemented
@@ -63,7 +63,7 @@ If your changes are significant, suggest running these after implementation:
 4. Add tests for new code paths
 
 ### Step 4: Verify
-1. Run the project's test command (check `CLAUDE.md`, `Makefile`, or `package.json`)
+1. Run the project's test command (check `AGENTS.md`/`CLAUDE.md`, `Makefile`, or `package.json`)
 2. Run the project's lint command
 3. Manually verify the change works as expected
 

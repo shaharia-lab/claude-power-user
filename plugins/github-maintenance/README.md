@@ -8,7 +8,7 @@ Repo-agnostic maintenance skills for keeping repositories healthy over time. Des
 
 | Skill | Command | Purpose |
 |-------|---------|---------|
-| **agent-context-sync** | `/github-maintenance:agent-context-sync` | Keep AI-context files (CLAUDE.md, AGENTS.md, `.cursorrules`, `.github/copilot-instructions.md`) accurate, lean, and useful |
+| **agent-context-sync** | `/github-maintenance:agent-context-sync` | Keep AI-context files (AGENTS.md, CLAUDE.md, `.cursorrules`, `.github/copilot-instructions.md`) accurate, lean, and useful |
 
 ## Installation
 
@@ -23,7 +23,7 @@ A periodic doctor for the AI-context files in your repository. Verifies every co
 
 ### What it does
 
-1. **Discovers** which AI-context files exist (CLAUDE.md, AGENTS.md, `.cursorrules`, `.github/copilot-instructions.md`).
+1. **Discovers** which AI-context files exist (AGENTS.md, CLAUDE.md, `.cursorrules`, `.github/copilot-instructions.md`).
 2. **Verifies** every extractable claim — file paths, version numbers, build commands, agent/skill counts, "lives at X" references — against the current repository.
 3. **Lints** against [`quality-spec.md`](skills/agent-context-sync/quality-spec.md): required sections, length budget, anti-patterns (directory catalogues, human-onboarding fluff, content redundant with manifest files).
 4. **Augments** by examining `git log` since each file's last modification — surfaces new subsystems, commands, or conventions that the doc never mentions.
@@ -57,8 +57,9 @@ If every claim verifies, every lint check passes, and the recent git history sur
 
 When multiple AI-context files exist:
 - Each is verified independently against the repo.
-- Cross-file divergence (e.g. CLAUDE.md says "Go 1.22", `.cursorrules` says "Go 1.20") is flagged but **not auto-mirrored** — the formats and audiences differ enough that automatic mirroring is unsafe.
-- The canonical file is CLAUDE.md if present; otherwise the most recently updated file.
+- Cross-file divergence (e.g. AGENTS.md says "Go 1.22", `.cursorrules` says "Go 1.20") is flagged but **not auto-mirrored** — the formats and audiences differ enough that automatic mirroring is unsafe.
+- The canonical file is AGENTS.md if present, else CLAUDE.md, otherwise the most recently updated file.
+- If both AGENTS.md and CLAUDE.md exist, the report notes that Claude Code reads only CLAUDE.md by default.
 
 ### Recommended cadence
 

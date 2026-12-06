@@ -1,6 +1,6 @@
 ---
 name: agent-context-sync
-description: Periodic, repo-agnostic doctor for AI-context files (CLAUDE.md, AGENTS.md, .cursorrules, .github/copilot-instructions.md). Verifies every concrete claim against the current repo, lints against an opinionated quality spec, surfaces newly-added subsystems the doc misses, and proposes the minimum edits to restore health. Conservative pruning. No-op when files are already healthy — safe to run on a cron.
+description: Periodic, repo-agnostic doctor for AI-context files (AGENTS.md, CLAUDE.md, .cursorrules, .github/copilot-instructions.md). Verifies every concrete claim against the current repo, lints against an opinionated quality spec, surfaces newly-added subsystems the doc misses, and proposes the minimum edits to restore health. Conservative pruning. No-op when files are already healthy — safe to run on a cron.
 argument-hint: "[--dry-run] [--files=<comma-separated-paths>] [--canonical=<path>] [--since=<git-revision>]"
 disable-model-invocation: true
 ---
@@ -35,7 +35,7 @@ where `n` is the phase number.
 
 - `--dry-run` — print the structured report to stdout. No file edits, no branch, no PR. Default is PR mode.
 - `--files=<paths>` — comma-separated list of AI-context files to check. Overrides discovery. Useful for non-standard layouts.
-- `--canonical=<path>` — designate one file as the canonical source for cross-file divergence comparisons. Defaults to CLAUDE.md if present, else the most recently modified file.
+- `--canonical=<path>` — designate one file as the canonical source for cross-file divergence comparisons. Defaults to AGENTS.md if present, else CLAUDE.md, else the most recently modified file.
 - `--since=<git-revision>` — git revision to diff against for the augmentation phase. Defaults to the canonical file's last-modifying commit.
 
 ---
@@ -59,8 +59,8 @@ Find AI-context files. Check in this exact order, recording which exist and thei
 
 | Path | Format |
 |------|--------|
-| `CLAUDE.md` | Markdown |
 | `AGENTS.md` | Markdown |
+| `CLAUDE.md` | Markdown |
 | `.cursorrules` | Plain text |
 | `.github/copilot-instructions.md` | Markdown |
 
@@ -68,12 +68,15 @@ Also check if `--files` overrides this list. If yes, only operate on those.
 
 **Canonical selection:**
 - If `--canonical` provided, use it.
+- Else if `AGENTS.md` exists, it's canonical.
 - Else if `CLAUDE.md` exists, it's canonical.
 - Else use the file with the most recent last-modifying commit.
 
+If both `AGENTS.md` and `CLAUDE.md` exist, add an advisory note to the report (never auto-fixed): Claude Code reads only `CLAUDE.md` by default when both exist, so content that lives only in `AGENTS.md` is invisible to it unless `CLAUDE.md` imports it (`@AGENTS.md`).
+
 If zero AI-context files exist:
-- In `--dry-run`: print a report recommending creation of `CLAUDE.md` based on detected stack, with a suggested skeleton. Exit.
-- In PR mode: refuse with `[ACS-P1] [DECISION] no AI-context files found — bootstrapping is out of scope for this skill. Create a starter CLAUDE.md manually first, then re-run.` Exit.
+- In `--dry-run`: print a report recommending creation of `AGENTS.md` based on detected stack, with a suggested skeleton. Exit.
+- In PR mode: refuse with `[ACS-P1] [DECISION] no AI-context files found — bootstrapping is out of scope for this skill. Create a starter AGENTS.md manually first, then re-run.` Exit.
 
 Log each discovered file: `[ACS-P1] [RESULT] found=<path> last_modified=<iso8601> bytes=<n> lines=<n>`
 

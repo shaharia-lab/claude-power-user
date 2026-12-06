@@ -8,7 +8,7 @@ Per-file quirks for the four AI-context file types `agent-context-sync` handles.
 
 ## CLAUDE.md
 
-**Audience:** Claude Code (Anthropic's CLI). Also generally readable by other AI tools.
+**Audience:** Claude Code (Anthropic's CLI). Claude Code also reads `AGENTS.md` natively when there is no `CLAUDE.md`; if both exist, it reads only `CLAUDE.md` by default.
 
 **Format:** Markdown. CommonMark.
 
@@ -32,7 +32,7 @@ Per-file quirks for the four AI-context file types `agent-context-sync` handles.
 
 ## AGENTS.md
 
-**Audience:** Multi-tool — emerging convention for AI coding assistants. Often referenced by Cursor, Continue, and similar tools.
+**Audience:** Multi-tool — the default instruction file for most AI coding agents (Codex, Cursor, Copilot and others). Claude Code reads it natively when the project has no `CLAUDE.md`. Preferred over CLAUDE.md for new projects.
 
 **Format:** Markdown. CommonMark.
 
@@ -111,8 +111,8 @@ Per-file quirks for the four AI-context file types `agent-context-sync` handles.
 
 When multiple files exist and `--canonical` is not specified:
 
-1. If `CLAUDE.md` exists → it is canonical.
-2. Else if `AGENTS.md` exists → it is canonical.
+1. If `AGENTS.md` exists → it is canonical.
+2. Else if `CLAUDE.md` exists → it is canonical.
 3. Else if `.github/copilot-instructions.md` exists → it is canonical.
 4. Else `.cursorrules` is canonical by default.
 
@@ -128,8 +128,8 @@ It does **not** mean the canonical file's content is mirrored into others. Mirro
 
 | File | If missing |
 |------|------------|
-| CLAUDE.md | Recommend creation in dry-run report; do not auto-create. |
-| AGENTS.md | Silent (don't recommend creation; not all projects need it). |
+| AGENTS.md | If CLAUDE.md is also missing, recommend creating AGENTS.md in the dry-run report; do not auto-create. |
+| CLAUDE.md | Silent. Never recommend creating CLAUDE.md next to an existing AGENTS.md. |
 | .cursorrules | Silent. |
 | .github/copilot-instructions.md | Silent. |
 

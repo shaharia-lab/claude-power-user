@@ -18,10 +18,10 @@ Every plugin must **also** carry its own `.claude-plugin/plugin.json` (the per-p
 
 | Plugin | Path | Version | Purpose |
 |--------|------|---------|---------|
-| **cc-power-user** | `plugins/cc-power-user/` | 2.0.0 | Autonomous GitHub issue-to-PR pipeline: 20 agents + 9 composable skills |
+| **cc-power-user** | `plugins/cc-power-user/` | 2.1.0 | Autonomous GitHub issue-to-PR pipeline: 20 agents + 9 composable skills |
 | **code-navigator** | `plugins/code-navigator/` | 1.0.0 | Token-efficient code navigation via the external `codenav` CLI (87–92% token savings) |
-| **power-user-basic** | `plugins/power-user-basic/` | 1.0.0 | 5 project-agnostic skills (engineering, context-updater, pr-reviewer, architect-reviewer, security-reviewer) |
-| **github-maintenance** | `plugins/github-maintenance/` | 1.0.0 | Periodic repo maintenance. Ships `agent-context-sync` — a doctor for AI-context files (CLAUDE.md, AGENTS.md, .cursorrules, copilot-instructions). |
+| **power-user-basic** | `plugins/power-user-basic/` | 1.1.0 | 5 project-agnostic skills (engineering, context-updater, pr-reviewer, architect-reviewer, security-reviewer) |
+| **github-maintenance** | `plugins/github-maintenance/` | 1.1.0 | Periodic repo maintenance. Ships `agent-context-sync` — a doctor for AI-context files (AGENTS.md, CLAUDE.md, .cursorrules, copilot-instructions). |
 
 Marketplace metadata version is tracked separately in `.claude-plugin/marketplace.json` under `metadata.version` (currently 1.2.0) — bump this when adding or removing plugins.
 
@@ -71,7 +71,7 @@ A single skill (`codenav-navigation`) that teaches Claude to drive the external 
 
 Repo-agnostic maintenance skills designed for periodic execution. Currently ships one skill:
 
-- `/github-maintenance:agent-context-sync` — Doctor for AI-context files (CLAUDE.md, AGENTS.md, `.cursorrules`, `.github/copilot-instructions.md`). Five phases: discover → verify → lint → augment → output. **No-op when healthy** so it is safe on a weekly cron. **Conservative pruning** — only deletes claims provably wrong/stale; bloat and anti-patterns are flagged in the report but not removed. Supports `--dry-run` (report only) and default PR mode.
+- `/github-maintenance:agent-context-sync` — Doctor for AI-context files (AGENTS.md, CLAUDE.md, `.cursorrules`, `.github/copilot-instructions.md`). Five phases: discover → verify → lint → augment → output. **No-op when healthy** so it is safe on a weekly cron. **Conservative pruning** — only deletes claims provably wrong/stale; bloat and anti-patterns are flagged in the report but not removed. Supports `--dry-run` (report only) and default PR mode.
 
 The skill's behavior is governed by three reference files alongside `SKILL.md`:
 - `quality-spec.md` — required sections, length budgets, anti-pattern detectors (directory catalogues, manifest duplication, marketing language, stale TODOs).

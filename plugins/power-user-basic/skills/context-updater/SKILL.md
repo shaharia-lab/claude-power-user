@@ -1,6 +1,6 @@
 ---
 name: context-updater
-description: Identifies and updates outdated documentation and AI context files (CLAUDE.md, README.md, docs/). Use after feature work, PRs, or periodically to keep contexts accurate for AI agents. Surgical updates only — no unnecessary changes.
+description: Identifies and updates outdated documentation and AI context files (AGENTS.md or CLAUDE.md, README.md, docs/). Use after feature work, PRs, or periodically to keep contexts accurate for AI agents. Surgical updates only — no unnecessary changes.
 context: fork
 agent: general-purpose
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write
@@ -29,7 +29,7 @@ If no scope is provided, check changes since the last 7 days.
 
 ### Step 2: Read all current documentation
 Read every documentation and context file:
-- `CLAUDE.md` — primary AI agent context (if present)
+- `AGENTS.md` or `CLAUDE.md` — primary AI agent context (if present; if both exist, check both and note that Claude Code reads only `CLAUDE.md` by default)
 - `README.md` — project overview and setup
 - `docs/*.md` — all documentation files
 - `.claude/skills/*/SKILL.md` — skill definitions (see Step 2a for dedicated review)
@@ -61,11 +61,11 @@ For each documentation gap found:
 1. Make the minimum change needed — don't rewrite sections that are still accurate
 2. Keep the existing style and tone of the document
 3. Be concise and direct — no fluff, no filler
-4. If a new doc is needed, create it in the appropriate location
+4. If a new doc is needed, create it in the appropriate location. Update the agent instruction file the project already uses; if it has none, create `AGENTS.md`. Never create `CLAUDE.md` next to an existing `AGENTS.md`
 
 ## What to Check
 
-### CLAUDE.md
+### AGENTS.md / CLAUDE.md
 This is the most critical file — AI agents read it on every interaction.
 - [ ] Commands section — are all build/test/lint commands still accurate?
 - [ ] Architecture section — does the request/data flow still match the code?
@@ -122,7 +122,7 @@ After listing all findings, apply the changes using Edit/Write tools.
 
 | File | Status | Changes Made |
 |------|--------|-------------|
-| CLAUDE.md | Updated / Current | [what changed] |
+| AGENTS.md / CLAUDE.md | Updated / Current | [what changed] |
 | README.md | Updated / Current | [what changed] |
 | docs/X.md | Updated / Current / Created | [what changed] |
 | .claude/skills/X/SKILL.md | Updated / Current | [what changed] |

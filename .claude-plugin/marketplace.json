@@ -14,7 +14,7 @@
       "name": "cc-power-user",
       "source": "./plugins/cc-power-user",
       "description": "Autonomous GitHub issue-to-PR pipeline for Claude Code. Refines an issue into a WHAT/WHY/HOW spec, generates code via stack-specific developer agents, iterates on CI feedback until all quality gates pass, runs an automated PR review, and ships a draft-then-ready pull request — all without human babysitting. Ships 20 developer/QA/research agents (backend, frontend, CLI, website, docs, plus security, architecture, bug-finder, pr-reviewer) and 9 composable skills.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": {
         "name": "Shaharia Lab"
       },
@@ -58,7 +58,7 @@
       "name": "power-user-basic",
       "source": "./plugins/power-user-basic",
       "description": "5 essential skills for engineering, code review, architecture audit, security audit, and documentation maintenance — works with any project",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Shaharia Lab"
       },
@@ -79,8 +79,8 @@
     {
       "name": "github-maintenance",
       "source": "./plugins/github-maintenance",
-      "description": "Maintenance skills for keeping repositories healthy over time. Currently ships agent-context-sync — a periodic, repo-agnostic doctor for AI-context files (CLAUDE.md, AGENTS.md, .cursorrules, .github/copilot-instructions.md) that verifies concrete claims against the repo, flags bloat against an opinionated quality spec, and proposes minimal edits via report-only or pull-request mode.",
-      "version": "1.0.0",
+      "description": "Maintenance skills for keeping repositories healthy over time. Currently ships agent-context-sync — a periodic, repo-agnostic doctor for AI-context files (AGENTS.md, CLAUDE.md, .cursorrules, .github/copilot-instructions.md) that verifies concrete claims against the repo, flags bloat against an opinionated quality spec, and proposes minimal edits via report-only or pull-request mode.",
+      "version": "1.1.0",
       "author": {
         "name": "Shaharia Lab"
       },

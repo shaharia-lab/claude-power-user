@@ -92,7 +92,7 @@ Efficient code navigation using codenav CLI. Save up to 92% on token usage by na
 
 **Skills**:
 - `/engineering` — Implement features, fix bugs, refactor code
-- `/context-updater` — Keep CLAUDE.md, README.md, and docs accurate after changes
+- `/context-updater` — Keep AGENTS.md (or CLAUDE.md), README.md, and docs accurate after changes
 - `/pr-reviewer` — 11-dimension code review (correctness, security, performance, architecture, UI/UX, observability)
 - `/architect-reviewer` — Architecture audit with 100-point checklist and code smell detection
 - `/security-reviewer` — Security audit with CWE references, OWASP checks, and remediation guidance
@@ -112,7 +112,7 @@ Efficient code navigation using codenav CLI. Save up to 92% on token usage by na
 
 ### GitHub Maintenance (v1.0.0)
 
-Repo-agnostic maintenance skills designed to be run **periodically** — on a cron, from CI, or by hand. Ships `agent-context-sync`: a periodic doctor that keeps AI-context files (`CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md`) accurate, lean, and useful.
+Repo-agnostic maintenance skills designed to be run **periodically** — on a cron, from CI, or by hand. Ships `agent-context-sync`: a periodic doctor that keeps AI-context files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`) accurate, lean, and useful.
 
 **Skills**:
 - `/github-maintenance:agent-context-sync` — Verify every concrete claim in your AI-context files against the repo, lint against an opinionated quality spec, surface newly-added subsystems the docs miss, and open a PR (or print a report) with the minimum edits to restore health.
@@ -120,7 +120,7 @@ Repo-agnostic maintenance skills designed to be run **periodically** — on a cr
 **Highlights**:
 - **No-op when healthy** — safe to run weekly on a cron without producing churn.
 - **Conservative pruning** — only deletes claims it can programmatically prove are wrong; flags bloat without removing.
-- **Multi-file** — handles CLAUDE.md, AGENTS.md, `.cursorrules`, and `.github/copilot-instructions.md` together; reports cross-file divergence.
+- **Multi-file** — handles AGENTS.md, CLAUDE.md, `.cursorrules`, and `.github/copilot-instructions.md` together; reports cross-file divergence.
 - **Two modes** — `--dry-run` for report-only, default for branch + PR.
 
 **Usage**:

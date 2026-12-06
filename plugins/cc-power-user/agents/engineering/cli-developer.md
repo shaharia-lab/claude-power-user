@@ -166,7 +166,7 @@ await storage.clear();
 ✅ Binary startup time acceptable (<200ms)
 ✅ Error handling complete with user-friendly messages ## Remember - **Guidelines are source of truth** - Check them before implementing
 - **Follow existing patterns** - Don't create new approaches
-- **Use Bun, not Node.js** - Check CLAUDE.md for Bun-specific APIs
+- **Use Bun, not Node.js** - Check AGENTS.md (or CLAUDE.md) for Bun-specific APIs
 - **Type everything** - No `any` types
 - **Service layer for API** - Never inline API calls in commands
 - **Test as you build** - Write tests alongside code

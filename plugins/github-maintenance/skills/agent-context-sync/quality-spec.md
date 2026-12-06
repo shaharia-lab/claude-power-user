@@ -8,7 +8,7 @@ Opinionated definition of what a healthy AI-context file looks like. Used by `ag
 
 ## Required sections
 
-### Markdown files (CLAUDE.md, AGENTS.md, .github/copilot-instructions.md)
+### Markdown files (AGENTS.md, CLAUDE.md, .github/copilot-instructions.md)
 
 | Section | Min length | Required? | Notes |
 |---------|------------|-----------|-------|
@@ -43,8 +43,8 @@ No section headers required. Length budget is tighter (see below).
 
 | File | Soft cap (warn) | Hard cap (critical) | Minimum (warn) |
 |------|-----------------|---------------------|----------------|
-| CLAUDE.md | 250 lines | 400 lines | 30 lines |
 | AGENTS.md | 250 lines | 400 lines | 30 lines |
+| CLAUDE.md | 250 lines | 400 lines | 30 lines |
 | .github/copilot-instructions.md | 200 lines | 350 lines | 20 lines |
 | .cursorrules | 80 lines | 150 lines | 5 lines |
 
@@ -142,10 +142,10 @@ Multiple sections that say the same thing in different words. **Detect:** two pa
 
 ## Healthy file shape (reference)
 
-A healthy CLAUDE.md for a medium codebase typically looks like:
+A healthy AGENTS.md (or CLAUDE.md) for a medium codebase typically looks like:
 
 ```
-# CLAUDE.md
+# AGENTS.md
 
 <1–3 sentence overview>
 

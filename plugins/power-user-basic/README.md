@@ -30,7 +30,7 @@ Implement any development task. The agent reads your project's docs and existing
 ```
 
 ### Context Updater
-Keep `CLAUDE.md`, `README.md`, and `docs/` accurate after code changes.
+Keep `AGENTS.md` (or `CLAUDE.md`), `README.md`, and `docs/` accurate after code changes.
 
 ```
 /context-updater "since last 7 days"

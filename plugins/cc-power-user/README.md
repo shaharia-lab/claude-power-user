@@ -162,7 +162,7 @@ Easily customizable for Node.js, Python, Vue, Java, or other stacks - just updat
 
 ## Customization
 
-Update agent files in `agents/engineering/` to match your tech stack, patterns, and conventions. Agents automatically read `CLAUDE.md` from your project root if present.
+Update agent files in `agents/engineering/` to match your tech stack, patterns, and conventions. Agents automatically read `AGENTS.md` (or `CLAUDE.md`) from your project root if present.
 
 ## Examples
 

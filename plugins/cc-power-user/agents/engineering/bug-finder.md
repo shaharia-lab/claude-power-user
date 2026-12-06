@@ -83,7 +83,7 @@ For each critical bug:
 - Infrastructure managed through Terraform and GitHub CI/CD
 - Go code must pass gofmt and linting
 - Frontend must pass linting, tests, and build
-- Follow project conventions from CLAUDE.md ## Bug Prevention Recommendations After identifying bugs, provide recommendations for:
+- Follow project conventions from AGENTS.md (or CLAUDE.md) ## Bug Prevention Recommendations After identifying bugs, provide recommendations for:
 - Automated checks to catch similar bugs (linters, static analysis)
 - Code review checklists specific to found bug patterns
 - Additional test scenarios to add

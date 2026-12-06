@@ -118,7 +118,7 @@ Task tool with:
 - `src/types/index.ts` - TypeScript types
 - `package.json` - Dependencies and scripts
 - `tsconfig.json` - TypeScript configuration
-- `cli/CLAUDE.md` - Bun-specific instructions
+- `cli/AGENTS.md` (or `cli/CLAUDE.md`) - Bun-specific instructions
 - `tests/` - Bun test files (127+ tests) ## Success Criteria Documentation is complete when an AI agent can:
 1. ✅ Create new commands following Commander.js patterns
 2. ✅ Use service layer correctly for API calls
