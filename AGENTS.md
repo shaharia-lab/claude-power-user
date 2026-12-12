@@ -104,6 +104,19 @@ When extending this plugin, keep `disable-model-invocation: true` on any skill t
 3. Update the plugin's `README.md` if the user-facing surface changed.
 4. Test by reinstalling: `/plugin marketplace update shaharia-lab` then `/plugin install <name>@shaharia-lab`.
 
+## Git hooks
+
+Install the local pre-commit and pre-push hooks once per clone:
+
+```bash
+pre-commit install --install-hooks
+```
+
+- **Commit stage (`pre-commit`)**: hygiene checks (`check-merge-conflict`, `check-case-conflict`, `check-added-large-files`, `detect-private-key`, `check-yaml`, `check-json`, `no-commit-to-branch`) and `.env` file guard.
+- **Push stage (`pre-push`)**: runs `claude plugin validate .` and `claude plugin validate` for each plugin under `plugins/` when the `claude` CLI is installed (skips with a notice if `claude` is not on `PATH`).
+
+Keep `.pre-commit-config.yaml` in sync with any future CI workflows. If a GitHub Actions workflow is ever added, set top-level `permissions: { contents: read }`, pin every action to a full 40-char commit SHA, and add `.github/dependabot.yml` for `github-actions`.
+
 ## What Not to Do
 
 - Don't add build tooling, package.json, or CI for this repo — it is pure Markdown/JSON content and adding tooling raises the bar for contributors without buying anything.
