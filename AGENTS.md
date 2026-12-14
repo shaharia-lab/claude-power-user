@@ -115,7 +115,7 @@ pre-commit install --install-hooks
 - **Commit stage (`pre-commit`)**: hygiene checks (`check-merge-conflict`, `check-case-conflict`, `check-added-large-files`, `detect-private-key`, `check-yaml`, `check-json`, `no-commit-to-branch`) and `.env` file guard.
 - **Push stage (`pre-push`)**: runs `claude plugin validate .` and `claude plugin validate` for each plugin under `plugins/` when the `claude` CLI is installed (skips with a notice if `claude` is not on `PATH`).
 
-Keep `.pre-commit-config.yaml` in sync with any future CI workflows. If a GitHub Actions workflow is ever added, set top-level `permissions: { contents: read }`, pin every action to a full 40-char commit SHA, and add `.github/dependabot.yml` for `github-actions`.
+Keep `.pre-commit-config.yaml` in sync with any future CI workflows. If a GitHub Actions workflow is ever added, set top-level `permissions: { contents: read }`, pin every action to a full 40-char commit SHA, and add a `github-actions` entry to `.github/dependabot.yml`.
 
 ## What Not to Do
 
